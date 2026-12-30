@@ -32,8 +32,8 @@ addEventListener("fetch", (e) => {
 
 // serves the app page that index.svg saved, as real HTML
 addEventListener("fetch", (e) => {
-  const path = new URL(e.request.url).pathname;
-  if (path === new URL("./app", location.href).pathname) {
-    e.respondWith(caches.open("cheesy-shell").then((c) => c.match(path)).then((hit) => hit || Response.redirect(new URL("./index.svg", location.href))));
+  const url = new URL(e.request.url);
+  if (url.pathname === new URL("./index.svg", location.href).pathname && url.search === "?app") {
+    e.respondWith(caches.open("cheesy-shell").then((c) => c.match(url.pathname + url.search)).then((hit) => hit || fetch(e.request)));
   }
 });
