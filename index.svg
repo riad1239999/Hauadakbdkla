@@ -8,13 +8,10 @@ let encoded = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoY
   const BASE = new URL("./", location.href).pathname;
   const page = new TextDecoder().decode(Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0)));
   const cache = await caches.open("cheesy-shell");
-  await cache.put(BASE + "app", new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } }));
+  await cache.put(BASE + "index.svg?app", new Response(page, { headers: { "content-type": "text/html; charset=utf-8" } }));
   await navigator.serviceWorker.register(BASE + "sw.js");
   await navigator.serviceWorker.ready;
-  if (!navigator.serviceWorker.controller) {
-    await new Promise((done) => navigator.serviceWorker.addEventListener("controllerchange", done, { once: true }));
-  }
-  location.replace(BASE + "app");
+  location.replace(BASE + "index.svg?app");
 })().catch((err) => { document.getElementById("test").srcdoc = "Could not start: " + err.name; });
 </script>
 </body>
